@@ -21,11 +21,5 @@
       "js": ["data/defaults.js", "data/AutoScroll.js"],
       "run_at": "document_end"
     }
-  ],
-  "web_accessible_resources": [
-    {
-      "resources": ["data/images/origin/*.svg"],
-      "matches": ["<all_urls>"]
-    }
   ]
 }

@@ -946,8 +946,6 @@ define(["./name", "./cell"], function (name, oCell) {
     // TODO closure
     e.value = oCell.dedupe(o.value, {
       bind: function (self) {
-        console.log("HIYA")
-
         function search() {
           self.set(o.value)
         }
@@ -1067,9 +1065,8 @@ define(["./name", "./cell"], function (name, oCell) {
     o.dataset["box"] = ""
     o.type = "file"
 
-    o.addEventListener("error", function (e) {
-      console.log(e)
-      alert("Error: " + JSON.stringify(e))
+    o.addEventListener("error", function () {
+      alert("An error occurred. Please try again.")
     }, true)
 
     var e = make(File, o)
@@ -1079,9 +1076,8 @@ define(["./name", "./cell"], function (name, oCell) {
       bind: function (self) {
         function change(e) {
           var x = new FileReader()
-          x.onerror = x.onabort = function (e) {
-            console.log(e)
-            alert("Error: " + JSON.stringify(e))
+          x.onerror = x.onabort = function () {
+            alert("An error occurred. Please try again.")
           }
           x.onload = function (e) {
             self.set(e.target.result)
